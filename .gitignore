@@ -1,0 +1,16 @@
+# 依赖与打包产物不入库
+node_modules/
+*.tgz
+*.zip
+package-lock.json
+
+# 本地运行产物
+*.log
+*.err.log
+xmqb-*.log
+
+# 编辑器/系统
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

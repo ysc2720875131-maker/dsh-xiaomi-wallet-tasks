@@ -1,0 +1,60 @@
+{
+  "name": "dsh-xiaomi-wallet-tasks",
+  "version": "1.3.6",
+  "description": "小米钱包玩家视界每日任务 DSH 插件：复用本地 XMQB 管理器，支持设置页勾选账号、新增/删除/改备注账号、同一小米账号重复检测、每日调度、手动执行、状态与日志；自动探测能 import requests 的 Python 解释器。",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "test",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check index.js && node --check lib/accounts.js && node --check lib/chrome.js && node --check lib/client.js && node --check lib/lock.js && node --check lib/python.js && node --check lib/runner.js && node --check lib/service.js && node --check lib/time.js && node --check lib/utils.js && node --check lib/web.js && node --test"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": "0.2.0-rc.1 - 0.2.0 || 0.2.1-0 - 0.2.1 || 0.2.2-0 - 0.2.2 || 0.2.3-0 - 0.2.3"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ],
+      "platform": "web"
+    }
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": ">=3.18.1 <4.0.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "0.2.0-rc.1 - 0.2.0 || 0.2.1-0 - 0.2.1 || 0.2.2-0 - 0.2.2 || 0.2.3-0 - 0.2.3"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.1.0",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.5",
+    "@deepseek-ai/schemastery": "3.19.0"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "xiaomi-wallet",
+    "daily-tasks",
+    "account-manager",
+    "automation"
+  ],
+  "license": "MIT"
+}

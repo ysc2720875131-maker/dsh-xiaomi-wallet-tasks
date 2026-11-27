@@ -1,0 +1,17 @@
+- insert:
+    - id: xmqb-daily
+      name: dsh-xiaomi-wallet-tasks
+      config:
+        enabled: true
+        managerDir: '<管理器目录>'
+        # 留空 = 自动探测能 import requests 的 Python；要强制指定就写 python.exe 的绝对路径。
+        pythonCommand: ''
+        dailyTime: '08:00'
+        timeZone: Asia/Shanghai
+        accountId: ''
+        stateDir: ''
+        catchUp: true
+        runOnStart: false
+        timeoutMinutes: 30
+        # 默认打死不让同一个小米账号重复新增（扫码后若检测到重复会直接回滚）。
+        allowDuplicateAccounts: false
